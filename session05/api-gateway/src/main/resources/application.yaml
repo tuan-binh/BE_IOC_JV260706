@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: api-gateway
+  # bình thường mặc định là đồng bộ
+  # phải chuyển đổi type về reactive thì mới chạy được (bất đồng bộ)
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true # bật dynamic routing
+              lower-case-service-id: true # biến đổi danh sach service id từ eureka server về thành in thường
+#          routes:
+#            - id: department-service
+#              uri: lb://department-service
+#              predicates:
+#                - Path=/api/v1/departments/**
+#              filters:
+#                - AddRequestHeader=X-Source, gateway
+#                - AddResponseHeader=X-Handled-By, edge-gateway
+#            - id:
+#              uri:
+#              predicates:
+#                - Path=
+#              filters:
+#            -
+
+server:
+  port: 8080
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
