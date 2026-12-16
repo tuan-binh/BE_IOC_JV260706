@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/tuan-binh/configuration-git.git # đường đẫn đến git repo nơi lưu trữ các cấu hình
+          default-label: main
+          try-master-branch: false
+          clone-on-start: true
+
+server:
+  port: 8888
+
+#eureka:
+#  client:
+#    register-with-eureka: true
+#    fetch-registry: true
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
