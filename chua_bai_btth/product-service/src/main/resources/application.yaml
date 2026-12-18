@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: product-service
+  config:
+    import: optional:configserver:http://localhost:8888/
+  cloud:
+    openfeign:
+      client:
+        config:
+          category-service:
+            url: ${CATEGORY_SERVICE_BASE_URL:http://localhost:8081}
+            connectTimeout: 2000
+            readTimeout: 3000

@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: category-service
+  datasource:
+    url: ${CATEGORY_DB_URL:jdbc:postgresql://localhost:5432/category_db}
+    username: ${CATEGORY_DB_USERNAME:postgres}
+    password: ${CATEGORY_DB_PASSWORD:123456}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: ${CATEGORY_SERVICE_PORT:8081}
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE:http://localhost:8761/eureka/}
