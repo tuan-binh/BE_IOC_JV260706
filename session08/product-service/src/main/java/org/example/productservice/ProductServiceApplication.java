@@ -32,6 +32,9 @@ public class ProductServiceApplication {
                 - name (tên phòng P301)
                 - status
             API: lấy phòng theo id
+
+
+
     */
 
 }
